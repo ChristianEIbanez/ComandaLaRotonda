@@ -32,12 +32,15 @@ const productos = [
     {categoria:"platos",nombre:"Milanesa de carne napolitana AL PLATO",ingredientes:["Milanesa de carne","Jamón","Queso"],guarnicion:true,modificaciones:true,huevo:true,aji:true},
     {categoria:"platos",nombre:"Milanesa de pollo AL PLATO",ingredientes:["Milanesa de pollo"],guarnicion:true,modificaciones:true,huevo:true,aji:true},
     {categoria:"platos",nombre:"Milanesa de pollo napolitana AL PLATO",ingredientes:["Milanesa de pollo","Jamón","Queso"],guarnicion:true,modificaciones:true,huevo:true,aji:true},
+    {categoria:"platos",nombre:"Lomo Especial AL PLATO",ingredientes:["Jamón","Queso"],guarnicion:true,modificaciones:true,huevo:true},
+    {categoria:"platos",nombre:"Ensalada clásica",ingredientes:["Tomate","Lechuga","Huevo"],modificaciones:true,extras:["Palta","Rúcula","Cebolla"]},
     {categoria:"platos",nombre:"Omelet",tipo:"cerrado"},
     {categoria:"platos",nombre:"Porción de papas",tipo:"cerrado"},
 
     {categoria:"miga",nombre:"Miga Jamón y Queso",tipo:"cerrado",tostado:true},
     {categoria:"miga",nombre:"Miga Salame y Queso",tipo:"cerrado",tostado:true},
     {categoria:"miga",nombre:"Miga Ternera y Queso",tipo:"cerrado",tostado:true},
+    {categoria:"miga",nombre:"Miga Pollo, Huevo y Aceitunas",tipo:"cerrado",tostado:true},
 
     {categoria:"baguettes",nombre:"Baguette Jamón y Queso",tostado:true,ingredientes:["Jamón","Queso"],modificaciones:true,aderezo:true,huevo:false,aji:false},
     {categoria:"baguettes",nombre:"Baguette Salame y Queso",tostado:true,ingredientes:["Salame","Queso"],modificaciones:true,aderezo:true,huevo:false,aji:false},
@@ -386,6 +389,24 @@ function abrirConfiguracion(producto, existente = null, indice = null) {
         contenido.appendChild(opcion);
     }
 
+    if (Array.isArray(producto.extras) && producto.extras.length) {
+        const subtitulo = document.createElement("div");
+        subtitulo.className = "subtitulo";
+        subtitulo.textContent = "Agregados";
+        contenido.appendChild(subtitulo);
+
+        producto.extras.forEach(extra => {
+            const opcion = document.createElement("label");
+            opcion.className = "opcion";
+            const marcado = existente?.adicionales?.includes(extra);
+            opcion.innerHTML = `
+                <input type="checkbox" class="extra" data-extra="${escapeHtml(extra)}" ${marcado ? "checked" : ""}>
+                <span>+ ${escapeHtml(extra)}</span>
+            `;
+            contenido.appendChild(opcion);
+        });
+    }
+
     document.getElementById("confirmarModal").textContent =
         editandoProductoIndex !== null ? "Guardar cambios" : "Agregar";
 
@@ -435,6 +456,10 @@ document.getElementById("confirmarModal").addEventListener("click", () => {
 
     const aji = document.getElementById("agregarAji");
     if (aji?.checked) adicionales.push("Ají");
+
+    document.querySelectorAll(".extra").forEach(input => {
+        if (input.checked) adicionales.push(input.dataset.extra);
+    });
 
     let preparacion = null;
     if (producto.tipo === "empanada") {
