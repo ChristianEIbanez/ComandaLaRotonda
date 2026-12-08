@@ -935,6 +935,91 @@ if (botonMensajeCocina) {
     );
 }
 
+// =====================================================
+// AVISO "ATENDER MESA" A COCINA
+// =====================================================
+
+function abrirAtenderMesa() {
+    if (document.getElementById("modalAtenderMesa")) return;
+
+    const fondo = document.createElement("div");
+    fondo.id = "modalAtenderMesa";
+    fondo.style.cssText =
+        "position:fixed;inset:0;background:rgba(0,0,0,.65);" +
+        "backdrop-filter:blur(3px);display:flex;align-items:center;" +
+        "justify-content:center;padding:16px;z-index:9999;";
+
+    let botonesMesas = "";
+    for (let i = 1; i <= 20; i++) {
+        botonesMesas += `<button type="button" class="mesa-aviso" data-mesa="${i}"
+            style="border:1px solid #ddd;border-radius:10px;padding:14px 6px;background:#f0f0f0;font-size:17px;font-weight:900;cursor:pointer;">
+            ${i}</button>`;
+    }
+
+    fondo.innerHTML = `
+        <div style="width:min(560px,100%);background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.35);">
+            <div style="font-size:22px;font-weight:950;margin-bottom:5px;">🙋 ATENDER MESA</div>
+            <div style="font-size:13px;color:#666;margin-bottom:14px;">
+                Tocá el número de mesa. El aviso aparece en la pantalla de cocina con sonido.
+            </div>
+            <div id="gridMesasAviso" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+                ${botonesMesas}
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+                <button type="button" id="cancelarAtenderMesa"
+                    style="border:1px solid #ccc;border-radius:9px;padding:11px 16px;background:#f3f3f3;font-weight:900;cursor:pointer;">
+                    CANCELAR
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(fondo);
+
+    const cerrar = () => {
+        fondo.remove();
+        document.removeEventListener("keydown", alPresionarTecla);
+    };
+    const alPresionarTecla = e => { if (e.key === "Escape") cerrar(); };
+    document.addEventListener("keydown", alPresionarTecla);
+
+    fondo.addEventListener("click", e => { if (e.target === fondo) cerrar(); });
+    document.getElementById("cancelarAtenderMesa").onclick = cerrar;
+
+    fondo.querySelectorAll(".mesa-aviso").forEach(boton => {
+        boton.addEventListener("click", async () => {
+            const mesa = boton.dataset.mesa;
+            fondo.querySelectorAll(".mesa-aviso").forEach(b => b.disabled = true);
+            boton.textContent = "…";
+
+            try {
+                const respuesta = await fetch("/api/cocina/mensaje", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ mensaje: `🙋 ATENDER MESA ${mesa}` })
+                });
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok || !resultado.ok) {
+                    throw new Error(resultado.mensaje || "No se pudo enviar el aviso.");
+                }
+
+                cerrar();
+            } catch (error) {
+                console.error(error);
+                alert(error.message || "No se pudo conectar con la cocina.");
+                fondo.querySelectorAll(".mesa-aviso").forEach(b => b.disabled = false);
+                boton.textContent = mesa;
+            }
+        });
+    });
+}
+
+const botonAtenderMesa = document.getElementById("atenderMesaBtn");
+if (botonAtenderMesa) {
+    botonAtenderMesa.addEventListener("click", abrirAtenderMesa);
+}
+
 // Cerrar sesión desde Comandas
 const botonCerrarSesion = document.getElementById("cerrarSesion");
 if (botonCerrarSesion) {

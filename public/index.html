@@ -132,6 +132,9 @@ body{background:linear-gradient(135deg,#f7f7f7 0%,#f0f0f0 100%);color:#161616}
 
 <style>
 .pedido-activo-card{border:1px solid #e3e3e3;border-radius:14px;padding:13px;margin-bottom:10px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.045);position:relative;overflow:hidden}.pedido-activo-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#bbb}.pedido-activo-card.estado-pendiente:before{background:#f2c94c}.pedido-activo-card.estado-en_marcha:before{background:#238be0}.pedido-activo-card.estado-listo:before{background:#20a050}.pedido-activo-cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}.pedido-activo-numero{font-size:22px}.pedido-activo-estado{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900;background:#eee}.estado-pendiente .pedido-activo-estado{background:#fff4bd}.estado-en_marcha .pedido-activo-estado{background:#e1f1ff;color:#1268a9}.estado-listo .pedido-activo-estado{background:#def7e7;color:#11743a}.pedido-activo-destino{font-weight:900;margin-bottom:7px}.pedido-activo-productos{font-size:14px;line-height:1.45;padding:8px 9px;background:#f7f8f9;border-radius:9px}.pedido-activo-observacion{background:#fff4e8;border-left:4px solid var(--naranja);padding:7px 9px;margin-top:8px;font-size:13px;border-radius:7px}.pedido-activo-entregar{width:100%;padding:11px;border:0;border-radius:9px;background:#169447;color:#fff;font-weight:900;cursor:pointer;margin-top:9px}.pedido-activo-anular{width:100%;padding:9px;border:1px solid #f0caca;border-radius:9px;background:#fff7f7;color:#b42318;font-weight:800;cursor:pointer;margin-top:8px}.pedido-activo-anular:hover{background:#fff0f0}
+@media(min-width:701px){.acciones-header .btn-header{padding:11px 11px}}
+@media(min-width:1151px) and (max-width:1450px){.app-header{grid-template-columns:1fr auto}.fecha-hora-header{grid-column:1/-1;grid-row:2;justify-content:flex-start}.acciones-header{grid-column:2;grid-row:1}}
+@media(max-width:700px){#atenderMesaBtn{font-size:0;width:34px;height:32px;padding:0;display:grid;place-items:center}#atenderMesaBtn::before{content:'🙋';font-size:15px}}
 </style>
 </head>
 <body>
@@ -157,6 +160,14 @@ body{background:linear-gradient(135deg,#f7f7f7 0%,#f0f0f0 100%);color:#161616}
     style="background:#5b2600;color:#fff;border:1px solid #8a470e;"
 >
     📢 COCINA
+</button>
+        <button
+    id="atenderMesaBtn"
+    class="btn-header"
+    type="button"
+    style="background:#0f5132;color:#fff;border:1px solid #198754;"
+>
+    🙋 ATENDER MESA
 </button>
         <button id="cerrarSesion" class="btn-header btn-sesion" type="button">Cerrar sesión</button>
     </div>
