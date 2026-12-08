@@ -47,6 +47,7 @@ const productos = [
     {categoria:"baguettes",nombre:"Baguette Ternera y Queso",tostado:true,ingredientes:["Ternera","Queso"],modificaciones:true,aderezo:true,huevo:false,aji:false},
 
     {categoria:"bebidas",nombre:"Agua caliente (termo)",tipo:"cerrado"},
+    {categoria:"bebidas",nombre:"Limonada",tipo:"cerrado"},
 
     {categoria:"tartas",nombre:"Tarta Jamón y Queso",tipo:"cerrado"},
     {categoria:"tartas",nombre:"Tarta Jamón, Queso y Huevo",tipo:"cerrado"},
